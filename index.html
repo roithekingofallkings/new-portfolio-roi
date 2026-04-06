@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roi's Portfolio</title>
+    <style>
+      /* Gaming & Dev Theme Variables */
+      :root {
+        --bg-dark: #0b0e14; /* Deep black-blue */
+        --bg-card: #161b22; /* Slightly lighter for cards */
+        --neon-cyan: #00f5ff; /* High-energy cyan */
+        --neon-purple: #a020f0; /* Electric purple */
+        --text-main: #e6edf3; /* Off-white for readability */
+        --text-dim: #8b949e; /* Grey for subtitles */
+      }
+
+      body {
+        margin: 0;
+        font-family: "Consolas", "Courier New", monospace; /* Dev-style font */
+        color: var(--text-main);
+        background-color: var(--bg-dark);
+        line-height: 1.6;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        color: var(--neon-cyan);
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+      h3 {
+        color: var(--neon-purple);
+        font-size: 1.5rem;
+      }
+      p {
+        font-size: 1.1rem;
+        color: var(--text-main);
+      }
+      hr {
+        border: none;
+        border-top: 2px solid var(--bg-card);
+        width: 50%;
+        margin: 80px auto;
+      }
+
+      /* Section 1: Hero Area (Gamer Mode) */
+      .one {
+        background: linear-gradient(180deg, #10141b 0%, var(--bg-dark) 100%);
+        padding: 120px 0;
+        text-align: center;
+        position: relative;
+        border-bottom: 2px solid var(--neon-cyan);
+      }
+      .one h1 {
+        font-family: "Brush Script MT", cursive;
+        font-size: 6rem;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 15px var(--neon-cyan); /* Neon Glow */
+        margin: 0;
+      }
+      .one h2 {
+        font-weight: bold;
+        font-size: 2rem;
+        color: var(--text-main);
+        margin-top: 10px;
+        opacity: 0.8;
+      }
+
+      /* General Section Wrapper */
+      .section-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 80px 20px;
+        text-align: center;
+      }
+
+      /* Skills & Projects Layout */
+      .item-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 60px auto;
+        text-align: left;
+        gap: 50px;
+        background: var(--bg-card);
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid #30363d;
+      }
+
+      .item-row.reversed {
+        flex-direction: row-reverse;
+        text-align: right;
+      }
+      .item-img {
+        width: 30%;
+        border-radius: 15px;
+        border: 2px solid var(--neon-purple);
+      }
+      .project-img {
+        width: 45%;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+        transition: 0.3s;
+      }
+      .project-img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 0 30px var(--neon-cyan);
+      }
+
+      .item-text {
+        flex: 1;
+      }
+
+      /* Buttons (RGB Style) */
+      .btn,
+      .btn-small {
+        background: transparent;
+        color: var(--neon-cyan);
+        padding: 12px 30px;
+        border: 2px solid var(--neon-cyan);
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+      .btn:hover,
+      .btn-small:hover {
+        background-color: var(--neon-cyan);
+        color: var(--bg-dark);
+        box-shadow: 0 0 20px var(--neon-cyan);
+      }
+
+      /* Footer */
+      .bottom-container {
+        background-color: #0d1117;
+        padding: 60px 0 30px;
+        text-align: center;
+        border-top: 1px solid #30363d;
+      }
+      .footer-link {
+        color: var(--neon-purple);
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+      }
+      .footer-link:hover {
+        color: var(--neon-cyan);
+        text-shadow: 0 0 10px var(--neon-cyan);
+      }
+      .copyright {
+        color: var(--text-dim);
+        font-size: 0.8rem;
+        margin-top: 40px;
+      }
+
+     
+
+      @keyframes slideIn {
+        from {
+          left: -300px;
+          opacity: 0;
+        }
+        to {
+          left: 200px;
+          opacity: 1;
+        }
+      }
+
+      /* PROFILE SECTION FIX */
+.profile-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* IMAGE */
+.profile {
+  width: 250px;
+  height: auto;
+
+  /* animation start state */
+  transform: translateX(-200px);
+  opacity: 0;
+
+  animation: slideInLeft 1s ease-out forwards;
+}
+
+.profile-text {
+  max-width: 500px;
+  text-align: left;
+  color: var(--text-dim);
+}
+
+/* HIGHLIGHTS */
+.highlight {
+  color: limegreen;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+.gold {
+  color: #ffd700;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+/* ANIMATIONS */
+@keyframes slideInLeft {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+  /* HERO */
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero h2 {
+    font-size: 1.3rem;
+  }
+
+  /* PROFILE */
+  .profile-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile {
+    width: 180px;
+  }
+
+  .profile-text {
+    text-align: center;
+  }
+
+  /* CARDS */
+  .item-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .item-row.reversed {
+    flex-direction: column;
+  }
+
+  .item-img,
+  .project-img {
+    width: 100%;
+  }
+
+  /* SPACING */
+  .section {
+    padding: 60px 15px;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <div class="one">
+      <!-- Replaced cloud logic with subtle neon accents or keeping your images -->
+      <img
+        src="images/cloud.png"
+        alt="cloud"
+        style="
+          position: absolute;
+          top: 10%;
+          right: 10%;
+          width: 120px;
+          filter: invert(1) brightness(2);
+          opacity: 0.2;
+        "
+      />
+      <h1>I'm Roi</h1>
+      <h2>
+        <span style="color: var(--neon-purple)">&lt;</span> programmer
+        <span style="color: var(--neon-purple)">/&gt;</span>
+      </h2>
+      <img
+        src="images/cloud.png"
+        alt="cloud"
+        style="
+          position: absolute;
+          bottom: 15%;
+          left: 10%;
+          width: 120px;
+          filter: invert(1) brightness(2);
+          opacity: 0.2;
+        "
+      />
+    </div>
+
+    <div class="section-container">
+  <div class="profile-container">
+    <img
+      class="profile"
+      src="images/meblacktrans.png"
+      alt="my pic in black"
+    />
+
+    <p class="profile-text">
+      Level 24 Human | Fresh Grad & Web Developer <br />
+      <span class="highlight">Current Quest:</span>
+      Building sites that actually look good and don't break.<br />
+
+      <span class="highlight">Hobbies:</span>
+      Hardcore Gaming 🎮 | Movie Marathons 🍿 | Listening to Music ♫⋆｡♪ ₊˚♬ ﾟ.
+      <br />
+
+      I build everything from scratch using
+      <span class="gold">
+        100% Vanilla HTML, CSS, JavaScript, and Bootstrap
+      </span>.
+    </p>
+  </div>
+</div>
+
+    <hr />
+
+    <div class="section-container">
+      <h2>Tech Skills</h2>
+      <div class="item-row">
+        <img class="item-img" src="images/codingcat.gif" alt="coding cat" />
+        <div class="item-text">
+          <h3>Design & Development</h3>
+          <p>
+            I started learning web development out of curiosity and developed a
+            strong interest in building websites. I mainly work with HTML, CSS,
+            and JavaScript, and I enjoy creating clean and functional layouts. I
+            am continuously improving my skills by building projects and
+            exploring new ideas.
+          </p>
+        </div>
+      </div>
+      <div class="item-row reversed">
+        <img class="item-img" src="images/coding1.gif" alt="coding" />
+        <div class="item-text">
+          <h3>Attention to Detail</h3>
+          <p>
+            I pay close attention to details, especially when it comes to
+            layout, alignment, and overall user experience. I take time to fix
+            small issues and ensure everything works properly, aiming to deliver
+            clean and reliable results.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="section-container">
+      <h2>Personal Projects</h2>
+      <div class="item-row">
+        <div class="item-text">
+          <h3>Rockstar Games Clone</h3>
+          <p>
+            This project was inspired by the clean and premium design of the
+            Rockstar Games website. I recreated its style to practice layout
+            design, hover effects, and overall visual presentation while
+            maintaining a consistent and polished look.
+          </p>
+          <a
+            class="btn-small"
+            href="https://roithekingofallkings.github.io/Rockstar-Games-Website-fanmade-/#"
+            target="_blank"
+            >Launch Website</a
+          >
+        </div>
+        <img
+          class="project-img"
+          src="images/thumbnail3.png"
+          alt="Rockstar Clone"
+        />
+      </div>
+
+      <div class="item-row reversed">
+        <div class="item-text">
+          <h3>Facebook UI Clone</h3>
+          <p>
+            I built this Facebook-style layout to better understand complex UI
+            structures. It includes working chat and video features, allowing me
+            to improve my skills in JavaScript and creating interactive, dynamic
+            web interfaces.
+          </p>
+          <a
+            class="btn-small"
+            href="https://roithekingofallkings.github.io/FaceKing-facebook-clone-/index.html"
+            target="_blank"
+            >Launch Website</a
+          >
+        </div>
+        <img
+          class="project-img"
+          src="images/thumbnail2.png"
+          alt="Facebook Clone"
+        />
+      </div>
+    </div>
+
+    <div class="section-container">
+      <h2>Start a Conversation?</h2>
+      <p>Ready to level up your next project?</p>
+      <a class="btn" href="mailto:joshuajamero81@gmail.com">SEND MESSAGE</a>
+    </div>
+
+    <div class="bottom-container">
+      <a
+        class="footer-link"
+        href="https://www.linkedin.com/in/roi-jamero-6557213b7/"
+        >LINKEDIN</a
+      >
+      <a class="footer-link" href="#">X(TWITTER)</a>
+      <a class="footer-link" href="#">GITHUB</a>
+      <p class="copyright">© ROI JOSHUA JAMERO . Web Developer . 2026</p>
+    </div>
+  </body>
+</html>
